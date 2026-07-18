@@ -1,4 +1,5 @@
 import type { SurveyDraft } from '../../features/burger-survey/types'
+import { publicUrl } from '../../lib/publicUrl'
 
 interface CardDownloadOptions {
   draft: SurveyDraft
@@ -55,7 +56,7 @@ export async function downloadPlayerCard({
   context.fillText('FINAL DEL MUNDIAL · CONVOCATORIA OFICIAL', 120, 100)
 
   try {
-    const crest = await loadImage('/teams/spain-crest.png')
+    const crest = await loadImage(publicUrl('teams/spain-crest.png'))
     context.drawImage(crest, 930, 65, 150, 175)
   } catch {
     // La tarjeta sigue siendo útil aunque el recurso local no cargue.

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { useState } from 'react'
 import { SelectionCard } from '../../../components/SelectionCard/SelectionCard'
 import { StepNavigation } from '../../../components/StepNavigation/StepNavigation'
+import { publicUrl } from '../../../lib/publicUrl'
 import {
   ARRIVAL_TIMES,
   DONENESS,
@@ -438,7 +439,7 @@ function DesconvocadoStep({ onReconsider }: { onReconsider: () => void }) {
   if (showFlight) {
     return (
       <div className={styles.flight}>
-        <img src="/desconvocado.jpg" alt="Un gorila te espera en Argentina" />
+        <img src={publicUrl('desconvocado.jpg')} alt="Un gorila te espera en Argentina" />
         <p>Tu vuelo a Argentina está listo.</p>
         <StepNavigation onBack={() => setShowFlight(false)} />
       </div>

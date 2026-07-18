@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { publicUrl } from '../../lib/publicUrl'
 import styles from './MatchHeader.module.css'
 
 interface MatchHeaderProps {
@@ -16,7 +17,7 @@ export function MatchHeader({ compact = false }: MatchHeaderProps) {
       transition={{ duration: 0.35, ease: 'easeOut' }}
     >
       <div className={styles.team}>
-        <img src="/teams/spain-crest.png" alt="Escudo oficial de la Selección Española" />
+        <img src={publicUrl('teams/spain-crest.png')} alt="Escudo oficial de la Selección Española" />
         <span>España</span>
       </div>
       <div className={styles.matchMeta} aria-label="Final del Mundial, España contra Argentina">
@@ -25,7 +26,7 @@ export function MatchHeader({ compact = false }: MatchHeaderProps) {
         <span className={styles.kickoff}>Próximamente</span>
       </div>
       <div className={`${styles.team} ${styles.away}`}>
-        <img src="/teams/argentina-crest.png" alt="Escudo oficial de la Selección Argentina" />
+        <img src={publicUrl('teams/argentina-crest.png')} alt="Escudo oficial de la Selección Argentina" />
         <span>Argentina</span>
       </div>
     </motion.header>

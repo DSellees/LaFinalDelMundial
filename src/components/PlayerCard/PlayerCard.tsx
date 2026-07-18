@@ -1,5 +1,6 @@
 import { CheckCircle2 } from 'lucide-react'
 import type { SurveyDraft } from '../../features/burger-survey/types'
+import { publicUrl } from '../../lib/publicUrl'
 import styles from './PlayerCard.module.css'
 
 interface PlayerCardProps {
@@ -18,7 +19,7 @@ export function PlayerCard({ draft, code, shirtNumber, summary }: PlayerCardProp
         <span className={styles.status}><CheckCircle2 size={15} /> Confirmado</span>
       </div>
       <div className={styles.body}>
-        <img src="/teams/spain-crest.png" alt="Escudo oficial de la Selección Española" />
+        <img src={publicUrl('teams/spain-crest.png')} alt="Escudo oficial de la Selección Española" />
         <div className={styles.identity}>
           <span className={styles.caption}>Jugador</span>
           <strong>{draft.playerName}</strong>

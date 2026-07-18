@@ -1,6 +1,7 @@
 import { ArrowRight, Clock, Eye, PencilLine, Plus } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { BurgerBuilder3D } from '../../../components/BurgerBuilder3D/BurgerBuilder3D'
+import { publicUrl } from '../../../lib/publicUrl'
 import { INITIAL_DRAFT } from '../constants'
 import type { StoredCallUp } from '../types'
 import styles from './WelcomeStep.module.css'
@@ -27,7 +28,7 @@ export function WelcomeStep({
       <div className={styles.clash} aria-label="Final del Mundial, España contra Argentina">
         <div className={styles.team}>
           <motion.img
-            src="/teams/spain-crest.png"
+            src={publicUrl('teams/spain-crest.png')}
             alt="Escudo oficial de la Selección Española"
             initial={reducedMotion ? false : { opacity: 0, x: -40, rotate: -6 }}
             animate={{ opacity: 1, x: 0, rotate: 0 }}
@@ -46,7 +47,7 @@ export function WelcomeStep({
         </motion.span>
         <div className={styles.team}>
           <motion.img
-            src="/teams/argentina-crest.png"
+            src={publicUrl('teams/argentina-crest.png')}
             alt="Escudo oficial de la Selección Argentina"
             initial={reducedMotion ? false : { opacity: 0, x: 40, rotate: 6 }}
             animate={{ opacity: 1, x: 0, rotate: 0 }}
