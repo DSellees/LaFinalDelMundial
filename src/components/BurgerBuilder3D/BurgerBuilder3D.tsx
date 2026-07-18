@@ -7,6 +7,8 @@ interface BurgerBuilder3DProps {
   draft: SurveyDraft
   hero?: boolean
   exploded?: boolean
+  /** Lift the top bun so the patty (and its doneness) stays visible. */
+  meatFocus?: boolean
   compact?: boolean
 }
 
@@ -27,10 +29,12 @@ interface LayerProps extends StackLayer {
   reducedMotion: boolean | null
 }
 
-const BASE_BOTTOM = 34
+const BASE_BOTTOM = 20
 const EXPLODE_GAP = 14
-const TOP_PADDING = 28
-const SHADOW_BOTTOM = 56
+const MEAT_FOCUS_TOP_GAP = 48
+const MEAT_FOCUS_TOP_GAP_WITH_CHEDDAR = 22
+const TOP_PADDING = 16
+const SHADOW_BOTTOM = 12
 
 function Layer({
   id,
@@ -181,7 +185,7 @@ function buildStack({
     stack.push({
       id: 'caramelized',
       className: styles.caramelized!,
-      label: 'Cebolla caramelizada',
+      label: 'Caramel',
       step: 12,
       size: 21,
       children: (
@@ -221,6 +225,7 @@ export function BurgerBuilder3D({
   draft,
   hero = false,
   exploded = false,
+  meatFocus = false,
   compact = false,
 }: BurgerBuilder3DProps) {
   const reducedMotion = useReducedMotion()
@@ -256,8 +261,14 @@ export function BurgerBuilder3D({
 
   const positioned = stack.reduce<Array<StackLayer & { bottom: number }>>((layers, layer, index) => {
     const previous = layers[index - 1]
+    const meatGap =
+      meatFocus && layer.id === 'top-bun'
+        ? cheddar
+          ? MEAT_FOCUS_TOP_GAP_WITH_CHEDDAR
+          : MEAT_FOCUS_TOP_GAP
+        : 0
     const bottom = previous
-      ? previous.bottom + layer.step + (exploded ? EXPLODE_GAP : 0)
+      ? previous.bottom + layer.step + (exploded ? EXPLODE_GAP : 0) + meatGap
       : BASE_BOTTOM
     layers.push({ ...layer, bottom })
     return layers
@@ -265,13 +276,13 @@ export function BurgerBuilder3D({
 
   const topLayer = positioned[positioned.length - 1]!
   const stackTop = topLayer.bottom + topLayer.size
-  const burgerHeight = Math.max(220, stackTop + TOP_PADDING)
-  const sceneHeight = burgerHeight + 70
+  const burgerHeight = Math.max(200, stackTop + TOP_PADDING)
+  const sceneHeight = burgerHeight + 28
 
   const sceneClass = [
     styles.scene,
     compact ? styles.compact : '',
-    exploded ? styles.exploded : '',
+    hero ? styles.hero : '',
   ]
     .filter(Boolean)
     .join(' ')
@@ -283,7 +294,6 @@ export function BurgerBuilder3D({
       animate={{ height: compact ? undefined : sceneHeight }}
       transition={{ type: 'spring', stiffness: 260, damping: 28 }}
     >
-      <div className={styles.stadiumGlow} aria-hidden="true" />
       <motion.div
         className={styles.burger}
         animate={{
@@ -310,7 +320,6 @@ export function BurgerBuilder3D({
         aria-hidden="true"
         style={{ bottom: SHADOW_BOTTOM }}
       />
-      <p className={styles.spec}>1 burger · Ternera · 190 g · Brasa</p>
     </motion.div>
   )
 }

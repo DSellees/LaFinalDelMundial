@@ -3,30 +3,17 @@
   display: grid;
   place-items: center;
   align-content: end;
-  width: min(100%, 440px);
-  min-height: 280px;
-  height: 360px;
-  padding-bottom: 28px;
+  width: min(100%, 340px);
+  min-height: 0;
+  padding-bottom: 8px;
   perspective: 900px;
   isolation: isolate;
 }
 
-.stadiumGlow {
-  position: absolute;
-  top: 4%;
-  left: 50%;
-  width: 82%;
-  height: 78%;
-  border-radius: 50%;
-  background: rgba(241, 191, 0, 0.1);
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
 .burger {
   position: relative;
-  width: 310px;
-  height: 260px;
+  width: 280px;
+  height: 240px;
   transform-style: preserve-3d;
   transform: rotateX(-4deg);
   z-index: 2;
@@ -263,10 +250,10 @@
 
 .shadow {
   position: absolute;
-  bottom: 56px;
+  bottom: 12px;
   left: 50%;
-  width: 245px;
-  height: 34px;
+  width: 220px;
+  height: 28px;
   border-radius: 50%;
   background: rgba(74, 49, 27, 0.28);
   filter: blur(12px);
@@ -275,40 +262,32 @@
   pointer-events: none;
 }
 
-.spec {
-  position: absolute;
-  bottom: 7px;
-  left: 50%;
-  width: max-content;
-  margin: 0;
-  color: #65594e;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  transform: translateX(-50%);
-}
-
 .compact {
-  height: 270px !important;
+  height: 220px !important;
   transform: scale(0.72);
   transform-origin: top center;
-  margin-bottom: -76px;
+  margin-bottom: -56px;
 }
 
 .compact .burger {
-  height: 240px !important;
+  height: 200px !important;
 }
 
-.exploded {
-  min-height: 420px;
+.hero {
+  width: min(100%, 380px);
+}
+
+.hero .burger {
+  width: 310px;
 }
 
 @media (max-width: 460px) {
-  .scene:not(.compact) {
-    transform: scale(0.82);
-    transform-origin: center bottom;
-    margin-bottom: -36px;
+  .scene:not(.compact):not(.hero) {
+    width: min(100%, 300px);
+  }
+
+  .scene:not(.compact):not(.hero) .burger {
+    width: 250px;
   }
 }
 

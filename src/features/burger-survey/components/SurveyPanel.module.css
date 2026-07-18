@@ -22,10 +22,10 @@
   margin: 0;
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5.2vw, 3.7rem);
+  font-size: clamp(2rem, 7vw, 2.85rem);
   font-weight: 400;
   letter-spacing: 0.005em;
-  line-height: 0.98;
+  line-height: 1.02;
   text-wrap: balance;
   text-transform: uppercase;
 }
@@ -114,12 +114,26 @@
 .twoCards,
 .ingredientGrid {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
-.twoCards { grid-template-columns: 1fr 1fr; }
-.ingredientGrid { grid-template-columns: 1fr 1fr; }
-.ingredientGrid button { min-height: 65px; }
+.cardGrid {
+  grid-template-columns: 1fr;
+}
+
+.twoCards,
+.ingredientGrid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.ingredientGrid button {
+  min-height: 58px;
+  align-items: center;
+}
+
+.ingredientFull {
+  grid-column: 1 / -1;
+}
 
 .starterCard {
   position: relative;
@@ -464,9 +478,9 @@
 @keyframes playerWalk { to { transform: translate(-50%, 3px); } }
 
 @media (max-width: 540px) {
-  .twoCards,
-  .ingredientGrid { grid-template-columns: 1fr; }
-  .heading h1 { font-size: 2.8rem; }
+  .twoCards { grid-template-columns: 1fr 1fr; }
+  .ingredientGrid { grid-template-columns: 1fr 1fr; }
+  .heading h1 { font-size: 2.15rem; }
   .review > div { grid-template-columns: 94px 1fr; }
 }
 

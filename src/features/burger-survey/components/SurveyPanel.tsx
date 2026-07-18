@@ -31,10 +31,10 @@ export function SurveyPanel({ survey }: { survey: SurveyController }) {
     <motion.section
       key={step}
       className={styles.panel}
-      initial={{ opacity: 0, x: 16 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -12 }}
-      transition={{ duration: 0.22, ease: 'easeOut' }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.16, ease: 'easeOut' }}
     >
       {content}
       {error && <p id="step-error" className={styles.error} role="alert">{error}</p>}
@@ -193,17 +193,15 @@ export function SurveyPanel({ survey }: { survey: SurveyController }) {
         <div className={styles.twoCards}>
           <SelectionCard
             title="Con cheddar"
-            description="Una capa fundida sobre la titular."
             selected={draft.cheese === 'cheddar'}
             onClick={() => updateDraft('cheese', 'cheddar')}
             visual={<span className={styles.cheeseVisual} />}
           />
           <SelectionCard
             title="Sin queso"
-            description="La carne sale sin cheddar."
             selected={draft.cheese === 'none'}
             onClick={() => updateDraft('cheese', 'none')}
-            visual={<Ban size={29} />}
+            visual={<Ban size={26} />}
           />
         </div>
         <StepNavigation
@@ -232,7 +230,7 @@ export function SurveyPanel({ survey }: { survey: SurveyController }) {
             />
           ))}
           <SelectionCard
-            title="Sin ingredientes adicionales"
+            title="Sin"
             selected={draft.noIngredients}
             onClick={survey.chooseNoIngredients}
             visual={<IngredientVisual type="none" />}
@@ -240,7 +238,7 @@ export function SurveyPanel({ survey }: { survey: SurveyController }) {
         </div>
         <StepNavigation
           onBack={() => setStep('cheese')}
-          onNext={() => hasChoice ? setStep('sauces') : setError('Elige ingredientes o marca “sin ingredientes adicionales”.')}
+          onNext={() => hasChoice ? setStep('sauces') : setError('Elige ingredientes o marca “Sin”.')}
           nextDisabled={!hasChoice}
         />
       </>,
@@ -264,7 +262,7 @@ export function SurveyPanel({ survey }: { survey: SurveyController }) {
             />
           ))}
           <SelectionCard
-            title="Sin salsa"
+            title="Sin"
             selected={draft.noSauce}
             onClick={survey.chooseNoSauce}
             visual={<Ban size={29} />}
@@ -272,7 +270,7 @@ export function SurveyPanel({ survey }: { survey: SurveyController }) {
         </div>
         <StepNavigation
           onBack={() => setStep('ingredients')}
-          onNext={() => hasChoice ? setStep('drinks') : setError('Elige una salsa o marca “sin salsa”.')}
+          onNext={() => hasChoice ? setStep('drinks') : setError('Elige una salsa o marca “Sin”.')}
           nextDisabled={!hasChoice}
         />
       </>,

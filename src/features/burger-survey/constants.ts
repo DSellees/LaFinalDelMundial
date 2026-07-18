@@ -72,8 +72,8 @@ export const INGREDIENTS: ReadonlyArray<{
   { id: 'tomato', name: 'Tomate', shortName: 'Tomate', visual: 'tomato' },
   {
     id: 'caramelized-onion',
-    name: 'Cebolla caramelizada',
-    shortName: 'Cebolla caramelizada',
+    name: 'Caramel',
+    shortName: 'Caramel',
     visual: 'caramelized',
   },
 ]

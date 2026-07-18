@@ -33,8 +33,8 @@ export function SelectionCard({
       aria-pressed={selected}
       onClick={onClick}
       disabled={disabled}
-      whileHover={disabled || reducedMotion ? undefined : { y: -2 }}
-      whileTap={disabled || reducedMotion ? undefined : { scale: 0.98, y: 0 }}
+      whileHover={disabled || reducedMotion ? undefined : { scale: 1.01 }}
+      whileTap={disabled || reducedMotion ? undefined : { scale: 0.98 }}
       transition={{ duration: 0.14, ease: 'easeOut' }}
     >
       {visual && <span className={styles.visual}>{visual}</span>}
