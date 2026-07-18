@@ -1,0 +1,476 @@
+.panel {
+  width: 100%;
+}
+
+.heading {
+  margin-bottom: 17px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--red);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.heading h1,
+.submitting h1 {
+  max-width: 620px;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.2vw, 3.7rem);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 0.98;
+  text-wrap: balance;
+  text-transform: uppercase;
+}
+
+.heading h1:focus,
+.submitting h1:focus { outline: none; }
+
+.support {
+  max-width: 590px;
+  margin: -2px 0 20px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.field {
+  position: relative;
+  margin-top: 28px;
+}
+
+.field > label,
+.textFields label > span {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.inputWrap {
+  position: relative;
+}
+
+.inputWrap svg {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  color: var(--muted);
+  transform: translateY(-50%);
+}
+
+.inputWrap input,
+.inputWrap select,
+.textFields textarea {
+  width: 100%;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 150ms ease;
+}
+
+.inputWrap input {
+  height: 54px;
+  padding: 0 48px;
+}
+
+.select {
+  height: 54px;
+  padding: 0 16px 0 48px;
+  cursor: pointer;
+}
+
+.select:invalid { color: var(--muted); }
+
+.inputWrap input::placeholder,
+.textFields textarea::placeholder { color: var(--muted); }
+
+.inputWrap input:focus,
+.inputWrap select:focus,
+.textFields textarea:focus {
+  border-color: var(--red);
+  outline: none;
+}
+
+.counter {
+  position: absolute;
+  right: 13px;
+  bottom: 18px;
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.cardGrid,
+.twoCards,
+.ingredientGrid {
+  display: grid;
+  gap: 10px;
+}
+
+.twoCards { grid-template-columns: 1fr 1fr; }
+.ingredientGrid { grid-template-columns: 1fr 1fr; }
+.ingredientGrid button { min-height: 65px; }
+
+.starterCard {
+  position: relative;
+  overflow: hidden;
+  padding: 23px;
+  border: 2px solid var(--navy);
+  border-radius: 4px;
+  background: var(--red);
+  color: #fff;
+}
+
+.starterCard::after {
+  position: absolute;
+  top: -34px;
+  right: -12px;
+  color: rgba(255, 255, 255, 0.12);
+  font-family: var(--font-display);
+  font-size: 11rem;
+  content: '1';
+}
+
+.starterTag {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 2px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.starterCard strong {
+  display: block;
+  margin: 13px 0;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.starterCard ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.82rem;
+  font-weight: 600;
+  list-style: none;
+}
+
+.starterCard li { display: inline-flex; align-items: center; gap: 5px; }
+.starterCard li svg { color: var(--gold); }
+
+.meatSwatch {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #6d4335;
+}
+
+.meatSwatch i { position: absolute; inset: 4px; border-radius: 50%; background: repeating-linear-gradient(105deg, transparent 0 6px, rgba(29, 12, 8, 0.65) 7px 9px); }
+.rare { background: #865947; }
+.medium { background: #704535; }
+.well-done { background: #533529; }
+
+.cheeseVisual {
+  display: block;
+  width: 36px;
+  height: 29px;
+  background: var(--gold);
+  clip-path: polygon(5% 4%, 95% 0, 86% 77%, 62% 66%, 49% 100%, 29% 65%, 8% 78%);
+}
+
+.sauceVisual {
+  position: relative;
+  display: block;
+  width: 42px;
+  height: 42px;
+}
+
+.sauceVisual i {
+  position: absolute;
+  inset: 3px;
+  background: var(--sauce);
+  clip-path: polygon(
+    48% 4%, 60% 16%, 78% 8%, 74% 26%, 96% 30%, 80% 44%, 98% 60%, 76% 62%,
+    84% 84%, 62% 72%, 52% 96%, 42% 74%, 22% 88%, 26% 64%, 4% 58%, 22% 46%,
+    6% 28%, 30% 30%, 26% 10%, 44% 22%
+  );
+}
+
+.sauceVisual::before,
+.sauceVisual::after {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--sauce);
+  content: '';
+}
+
+.sauceVisual::before { top: -1px; right: 3px; width: 6px; height: 6px; }
+.sauceVisual::after { bottom: 1px; left: 1px; width: 4px; height: 4px; }
+
+.textFields { display: grid; gap: 15px; }
+.textFields label { position: relative; }
+.textFields label > span { display: flex; justify-content: space-between; }
+.textFields label > span small { color: var(--muted); font-weight: 600; }
+.textFields textarea { min-height: 94px; padding: 12px 14px; resize: vertical; line-height: 1.4; }
+.textFields label > small { position: absolute; right: 11px; bottom: 8px; color: var(--muted); font-size: 0.67rem; }
+
+.notice,
+.modification {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 2px solid var(--line);
+  background: var(--paper-alt);
+  color: var(--ink);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.notice svg,
+.modification svg { flex: 0 0 auto; color: var(--red); }
+
+.error {
+  margin: 15px 0 0;
+  padding: 10px 12px;
+  border-left: 4px solid var(--red);
+  border-radius: 2px;
+  background: var(--red-soft);
+  color: var(--red-strong);
+  font-size: 0.88rem;
+}
+
+.flightLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 8px;
+  padding: 12px 18px;
+  border: 2px solid var(--red);
+  border-radius: 4px;
+  background: var(--red-soft);
+  color: var(--red-strong);
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.flightLink svg { flex: 0 0 auto; }
+.flightLink:hover { background: #f6d3d0; }
+.flightLink:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+.flight {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.flight img {
+  width: min(100%, 340px);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border: 2px solid var(--navy);
+  border-radius: 4px;
+}
+
+.flight p { margin: 0; max-width: 340px; color: var(--ink); font-weight: 700; line-height: 1.4; }
+
+.drinkList {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.drinkRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}
+
+.drinkName {
+  color: var(--ink);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.drinkControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drinkButton {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--navy);
+  border-radius: 4px;
+  background: var(--paper-alt);
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.drinkButton:hover:not(:disabled) {
+  background: var(--red-soft);
+}
+
+.drinkButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.drinkButton:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+.drinkQuantity {
+  min-width: 1.6rem;
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.review {
+  display: grid;
+  margin: 0;
+  border-top: 2px solid var(--line);
+}
+
+.review > div {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 15px;
+  padding: 10px 3px;
+  border-bottom: 2px solid var(--line);
+}
+
+.review dt { color: var(--muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.review dd { margin: 0; color: var(--ink); font-size: 0.9rem; line-height: 1.3; }
+
+.noBurgerMessage {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 15px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper-alt);
+  color: var(--ink);
+}
+.noBurgerMessage svg { flex: 0 0 auto; color: var(--red); }
+.noBurgerMessage strong { color: var(--ink); }
+.noBurgerMessage p { margin: 2px 0 0; color: var(--muted); font-size: 0.87rem; }
+
+.submitting {
+  display: grid;
+  justify-items: center;
+  min-height: 440px;
+  align-content: center;
+  text-align: center;
+}
+
+.submitting p { max-width: 420px; color: var(--muted); }
+
+.tunnel {
+  position: relative;
+  width: 170px;
+  height: 120px;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-radius: 70px 70px 0 0;
+  background: var(--navy);
+  border: 2px solid var(--navy);
+}
+.tunnel::after {
+  position: absolute;
+  right: 28px;
+  bottom: 0;
+  left: 28px;
+  height: 70%;
+  background: rgba(255, 255, 255, 0.06);
+  clip-path: polygon(38% 100%, 47% 0, 53% 0, 62% 100%);
+  content: '';
+}
+.tunnel i {
+  position: absolute;
+  top: 22px;
+  width: 68px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--gold);
+  animation: pulseLight 1.3s ease-in-out infinite alternate;
+}
+.tunnel i:first-child { left: -10px; transform: rotate(-22deg); }
+.tunnel i:nth-child(2) { right: -10px; transform: rotate(22deg); animation-delay: .3s; }
+.tunnel span {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 28px;
+  height: 49px;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--red);
+  transform: translateX(-50%);
+  animation: playerWalk 1s ease-in-out infinite alternate;
+}
+
+@keyframes pulseLight { to { opacity: .45; } }
+@keyframes playerWalk { to { transform: translate(-50%, 3px); } }
+
+@media (max-width: 540px) {
+  .twoCards,
+  .ingredientGrid { grid-template-columns: 1fr; }
+  .heading h1 { font-size: 2.8rem; }
+  .review > div { grid-template-columns: 94px 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tunnel i,
+  .tunnel span { animation: none; }
+}

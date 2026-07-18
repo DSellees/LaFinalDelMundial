@@ -1,0 +1,90 @@
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 72px;
+  padding: 14px 46px 14px 14px;
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.card:hover:not(:disabled) {
+  border-color: var(--line-strong);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+.card:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.selected {
+  border-color: var(--red);
+  background: var(--red-soft);
+  box-shadow: inset 4px 0 var(--red);
+}
+
+.visual {
+  display: grid;
+  flex: 0 0 42px;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+}
+
+.copy {
+  display: grid;
+  gap: 2px;
+}
+
+.title {
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+
+.meta {
+  margin-top: 3px;
+  color: var(--gold-strong);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.check {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink);
+  transform: translateY(-50%);
+}
+
+.selected .check {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}

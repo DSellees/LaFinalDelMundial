@@ -1,0 +1,89 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  padding: 2px 0 0;
+}
+
+.track {
+  position: absolute;
+  top: 13px;
+  right: 6%;
+  left: 6%;
+  height: 2px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--red);
+}
+
+.steps {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  width: 16.666%;
+  color: var(--muted);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--muted);
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.active {
+  color: var(--ink);
+}
+
+.active .dot {
+  border-color: var(--gold-strong);
+  background: var(--gold);
+  color: var(--navy-strong);
+}
+
+.complete .dot {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}
+
+@media (max-width: 680px) {
+  .label {
+    display: none;
+  }
+
+  .track {
+    right: 8%;
+    left: 8%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .dot {
+    transition: none;
+  }
+}

@@ -1,0 +1,159 @@
+.card {
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 620px);
+  padding: 22px;
+  border: 2px solid var(--gold);
+  border-radius: 4px;
+  background: var(--navy);
+  box-shadow: 8px 8px 0 var(--red);
+}
+
+.flag {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(90deg, var(--red) 0 33%, var(--gold) 33% 66%, var(--red) 66%);
+}
+
+.topline,
+.body,
+.summary,
+.match {
+  position: relative;
+}
+
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--success);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.body img {
+  width: 67px;
+  height: 78px;
+  padding: 4px;
+  border: 2px solid var(--navy-strong);
+  border-radius: 4px;
+  background: var(--navy-strong);
+  object-fit: contain;
+}
+
+.identity {
+  display: grid;
+}
+
+.caption,
+.number span {
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.identity strong {
+  overflow: hidden;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.code {
+  margin-top: 4px;
+  color: var(--gold);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.number {
+  display: grid;
+  justify-items: end;
+}
+
+.number strong {
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 4.2rem;
+  font-weight: 400;
+  line-height: 0.85;
+}
+
+.summary {
+  padding: 12px 14px;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e9f0;
+  font-size: 0.84rem;
+}
+
+.match {
+  margin-top: 15px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.match span {
+  margin-inline: 10px;
+  color: var(--gold);
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 18px;
+    box-shadow: 5px 5px 0 var(--red);
+  }
+
+  .topline > span:first-child {
+    max-width: 130px;
+  }
+
+  .body {
+    grid-template-columns: 54px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .body img {
+    width: 50px;
+    height: 60px;
+  }
+
+  .number strong {
+    font-size: 3.4rem;
+  }
+}

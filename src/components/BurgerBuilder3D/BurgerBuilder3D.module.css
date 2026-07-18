@@ -1,0 +1,319 @@
+.scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: end;
+  width: min(100%, 440px);
+  min-height: 280px;
+  height: 360px;
+  padding-bottom: 28px;
+  perspective: 900px;
+  isolation: isolate;
+}
+
+.stadiumGlow {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  width: 82%;
+  height: 78%;
+  border-radius: 50%;
+  background: rgba(241, 191, 0, 0.1);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.burger {
+  position: relative;
+  width: 310px;
+  height: 260px;
+  transform-style: preserve-3d;
+  transform: rotateX(-4deg);
+  z-index: 2;
+}
+
+.layer {
+  position: absolute;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+
+.layer::after {
+  position: absolute;
+  right: 3%;
+  bottom: -9px;
+  left: 3%;
+  height: 15px;
+  border-radius: 50%;
+  background: inherit;
+  filter: brightness(0.58);
+  content: '';
+  transform: rotateX(70deg);
+  transform-origin: top;
+  z-index: -1;
+}
+
+.bottomBun {
+  width: 238px;
+  height: 45px;
+  border-radius: 18px 18px 55px 55px;
+  background: linear-gradient(180deg, #edae4f, #bf6926 72%, #8d431a);
+  box-shadow: inset 0 8px 10px rgba(255, 222, 138, 0.26), 0 10px 18px rgba(0, 0, 0, 0.28);
+}
+
+.lettuce {
+  width: 254px;
+  height: 25px;
+  background: #70a925;
+  clip-path: polygon(0 44%, 8% 8%, 18% 53%, 31% 16%, 42% 59%, 54% 8%, 66% 56%, 78% 13%, 91% 54%, 100% 21%, 97% 90%, 4% 86%);
+  filter: drop-shadow(0 6px 3px rgba(34, 68, 10, 0.55));
+}
+
+.lettuce::after {
+  display: none;
+}
+
+.tomato {
+  width: 230px;
+  height: 24px;
+}
+
+.tomato i {
+  position: absolute;
+  left: 0;
+  width: 132px;
+  height: 20px;
+  border: 3px solid #ad171d;
+  border-radius: 50%;
+  background: linear-gradient(#ed5244, #b91e25);
+  box-shadow: inset 0 2px 4px rgba(255, 181, 128, 0.35);
+}
+
+.tomato i:last-child {
+  left: auto;
+  right: 0;
+}
+
+.tomato::after {
+  display: none;
+}
+
+.meat {
+  width: 244px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 43% 46% 38% 42%;
+  background: linear-gradient(180deg, #76503d, #4a2a20 56%, #2d1814);
+  box-shadow: inset 0 5px 7px rgba(255, 191, 130, 0.12), 0 8px 13px rgba(0, 0, 0, 0.35);
+}
+
+.rare {
+  background: linear-gradient(180deg, #865947, #583129 56%, #321b17);
+}
+
+.medium {
+  background: linear-gradient(180deg, #754936, #4b291e 56%, #2d1814);
+}
+
+.wellDone {
+  background: linear-gradient(180deg, #65402f, #3a231b 56%, #231511);
+}
+
+.grillMarks {
+  position: absolute;
+  inset: 5px 30px;
+  opacity: 0.55;
+  background: repeating-linear-gradient(105deg, transparent 0 22px, rgba(27, 12, 8, 0.76) 23px 27px, transparent 28px 42px);
+}
+
+.cheddar {
+  width: 220px;
+  height: 20px;
+  background: #f6b817;
+  clip-path: polygon(0 5%, 100% 0, 90% 72%, 76% 68%, 65% 100%, 49% 61%, 31% 92%, 16% 62%, 2% 76%);
+  filter: drop-shadow(0 5px 3px rgba(120, 60, 0, 0.35));
+}
+
+.cheddar::after,
+.bacon::after,
+.crispy::after,
+.caramelized::after,
+.sauce::after {
+  display: none;
+}
+
+.bacon {
+  width: 224px;
+  height: 24px;
+}
+
+.bacon i {
+  position: absolute;
+  left: 0;
+  width: 134px;
+  height: 14px;
+  border-radius: 10px;
+  background: repeating-linear-gradient(180deg, #9e2d27 0 4px, #e58b69 4px 7px, #7b201f 7px 11px);
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  transform: rotate(5deg);
+}
+
+.bacon i:nth-child(2) {
+  left: auto;
+  right: 0;
+  transform: rotate(-7deg);
+}
+
+.bacon i:nth-child(3) {
+  left: 50%;
+  right: auto;
+  bottom: 1px;
+  transform: translateX(-50%) rotate(1deg);
+}
+
+.crispy,
+.caramelized {
+  width: 212px;
+  height: 21px;
+}
+
+.crispy i,
+.caramelized i {
+  position: absolute;
+  bottom: 0;
+  width: 34px;
+  height: 13px;
+  border: 4px solid #d99a35;
+  border-radius: 50%;
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.3);
+  transform: rotate(12deg);
+}
+
+.crispy i:nth-child(2) { left: 18%; transform: rotate(-14deg); }
+.crispy i:nth-child(3) { left: 40%; transform: rotate(6deg); }
+.crispy i:nth-child(4) { left: 61%; transform: rotate(-8deg); }
+.crispy i:nth-child(5) { right: 0; transform: rotate(17deg); }
+
+.caramelized i {
+  width: 83px;
+  height: 11px;
+  border-width: 4px;
+  border-color: #8b4a22;
+}
+
+.caramelized i:nth-child(2) { left: 32%; transform: rotate(-9deg); }
+.caramelized i:nth-child(3) { right: 0; transform: rotate(8deg); }
+
+.sauce {
+  width: 196px;
+  height: 11px;
+  border-radius: 60% 45% 55% 60%;
+  box-shadow: 0 4px 7px rgba(0, 0, 0, 0.28);
+}
+
+.sauce::before {
+  position: absolute;
+  right: 16%;
+  bottom: -9px;
+  width: 10px;
+  height: 17px;
+  border-radius: 0 0 9px 9px;
+  background: inherit;
+  content: '';
+}
+
+.topBun {
+  width: 242px;
+  height: 82px;
+  overflow: hidden;
+  border-radius: 120px 120px 28px 28px / 78px 78px 18px 18px;
+  background: radial-gradient(circle at 35% 20%, #ffd17b, transparent 15%), linear-gradient(180deg, #eaa94b, #c8792b 70%, #a9571e);
+  box-shadow: inset 0 8px 15px rgba(255, 226, 161, 0.35), 0 12px 20px rgba(0, 0, 0, 0.28);
+}
+
+.sesame,
+.sesame::before,
+.sesame::after {
+  position: absolute;
+  width: 8px;
+  height: 3px;
+  border-radius: 100%;
+  background: #ffe0a2;
+  box-shadow: 42px 13px #ffe0a2, 76px -3px #ffe0a2, 108px 16px #ffe0a2, 140px 2px #ffe0a2, 174px 17px #ffe0a2;
+  content: '';
+  transform: rotate(18deg);
+}
+
+.sesame {
+  top: 23px;
+  left: 28px;
+}
+
+.sesame::before {
+  top: 17px;
+  left: 18px;
+  transform: rotate(-22deg);
+}
+
+.sesame::after {
+  top: -8px;
+  left: 4px;
+  transform: rotate(55deg);
+}
+
+.shadow {
+  position: absolute;
+  bottom: 56px;
+  left: 50%;
+  width: 245px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(74, 49, 27, 0.28);
+  filter: blur(12px);
+  transform: translateX(-50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.spec {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  width: max-content;
+  margin: 0;
+  color: #65594e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transform: translateX(-50%);
+}
+
+.compact {
+  height: 270px !important;
+  transform: scale(0.72);
+  transform-origin: top center;
+  margin-bottom: -76px;
+}
+
+.compact .burger {
+  height: 240px !important;
+}
+
+.exploded {
+  min-height: 420px;
+}
+
+@media (max-width: 460px) {
+  .scene:not(.compact) {
+    transform: scale(0.82);
+    transform-origin: center bottom;
+    margin-bottom: -36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burger {
+    animation: none;
+  }
+}

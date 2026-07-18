@@ -1,0 +1,51 @@
+.page {
+  position: relative;
+  width: min(100%, 460px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 16px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--paper);
+}
+
+.topbar {
+  position: relative;
+  z-index: 20;
+}
+
+.visualPanel {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  overflow: visible;
+  padding: 12px 0 8px;
+  border: 2px solid var(--navy);
+  border-radius: 4px;
+  background: var(--paper-alt);
+}
+
+.visualPanelExploded {
+  padding-top: 20px;
+  padding-bottom: 12px;
+}
+
+.visualPanel::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  background: var(--red);
+  content: '';
+}
+
+.formPanel {
+  width: 100%;
+  padding: clamp(20px, 6vw, 30px);
+  border: 2px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+}

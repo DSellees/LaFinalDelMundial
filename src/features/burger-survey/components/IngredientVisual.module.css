@@ -1,0 +1,63 @@
+.visual {
+  position: relative;
+  display: block;
+  width: 38px;
+  height: 26px;
+}
+
+.visual i,
+.visual::before,
+.visual::after {
+  position: absolute;
+  display: block;
+  content: '';
+}
+
+.bacon i {
+  top: 7px;
+  left: 2px;
+  width: 34px;
+  height: 7px;
+  border-radius: 8px;
+  background: repeating-linear-gradient(180deg, #a9342b 0 2px, #f08e70 2px 4px);
+  transform: rotate(9deg);
+}
+
+.bacon i:last-child { top: 14px; transform: rotate(-7deg); }
+
+.crispy i,
+.caramelized i {
+  top: 5px;
+  left: 2px;
+  width: 16px;
+  height: 12px;
+  border: 4px solid #d99a35;
+  border-radius: 50%;
+  transform: rotate(17deg);
+}
+
+.crispy i:last-child,
+.caramelized i:last-child { top: 9px; left: 17px; transform: rotate(-14deg); }
+.caramelized i { border-color: #8b4a22; }
+
+.lettuce::before {
+  top: 7px;
+  left: 1px;
+  width: 37px;
+  height: 16px;
+  background: #76af31;
+  clip-path: polygon(0 45%, 15% 0, 30% 55%, 48% 6%, 66% 57%, 83% 8%, 100% 47%, 94% 100%, 5% 93%);
+}
+
+.tomato i {
+  top: 6px;
+  left: 1px;
+  width: 23px;
+  height: 15px;
+  border: 3px solid #ac1d24;
+  border-radius: 50%;
+  background: #e7473f;
+}
+
+.tomato i:last-child { left: 14px; }
+

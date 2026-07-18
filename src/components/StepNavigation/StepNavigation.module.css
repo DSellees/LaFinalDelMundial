@@ -1,0 +1,73 @@
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.navigation button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+}
+
+.navigation button:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+.back {
+  gap: 7px;
+  padding: 0 10px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+.next {
+  gap: 9px;
+  min-width: 148px;
+  padding: 0 19px;
+  border: 2px solid var(--red);
+  background: var(--red);
+  color: #fff;
+}
+
+.next:hover:not(:disabled) {
+  border-color: var(--red-strong);
+  background: var(--red-strong);
+}
+
+.next:disabled {
+  border-color: var(--line);
+  background: var(--paper-alt);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+@media (max-width: 520px) {
+  .navigation {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    margin: 20px -20px -20px;
+    padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+    border-top: 2px solid var(--line);
+    background: var(--panel);
+  }
+
+  .next {
+    min-width: 142px;
+  }
+}

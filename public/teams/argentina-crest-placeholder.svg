@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="600" viewBox="0 0 512 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c8eafa"/>
+    </linearGradient>
+  </defs>
+  <path d="M256 18 466 92v190c0 144-89 241-210 300C135 523 46 426 46 282V92Z" fill="url(#bg)" stroke="#6bb9e7" stroke-width="18"/>
+  <path d="M75 217h362v105H75z" fill="#6bb9e7" opacity=".95"/>
+  <text x="256" y="198" fill="#17334b" font-family="Arial, sans-serif" font-size="46" font-weight="700" text-anchor="middle" letter-spacing="5">ARGENTINA</text>
+  <text x="256" y="301" fill="#fff" font-family="Arial, sans-serif" font-size="60" font-weight="800" text-anchor="middle" letter-spacing="5">FINAL</text>
+  <text x="256" y="440" fill="#17334b" font-family="Arial, sans-serif" font-size="130" font-weight="800" text-anchor="middle">AR</text>
+  <text x="256" y="510" fill="#2e6388" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="middle" letter-spacing="9">PLACEHOLDER</text>
+</svg>
