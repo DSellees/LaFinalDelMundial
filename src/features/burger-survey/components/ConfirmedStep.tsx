@@ -14,6 +14,9 @@ import { formatBurgerSummary } from '../formatters'
 import type { OrderResponse, SurveyDraft } from '../types'
 import styles from './ConfirmedStep.module.css'
 
+/** Temporarily hidden — set to true to show the Bizum payment block again. */
+const SHOW_BIZUM_PAYMENT = false
+
 interface ConfirmedStepProps {
   draft: SurveyDraft
   result: OrderResponse
@@ -147,6 +150,7 @@ export function ConfirmedStep({ draft, result, onStartNew }: ConfirmedStepProps)
         />
       </motion.div>
 
+      {SHOW_BIZUM_PAYMENT && (
       <aside className={styles.bizum} aria-label="Pago por Bizum">
         <span className={styles.bizumEyebrow}>Último pase</span>
         <h2 className={styles.bizumTitle}>Pagar por Bizum</h2>
@@ -179,6 +183,7 @@ export function ConfirmedStep({ draft, result, onStartNew }: ConfirmedStepProps)
           Elige tu banco para copiar los datos y abrir su app.
         </p>
       </aside>
+      )}
 
       <div className={styles.actions}>
         <button type="button" onClick={copyCallUp}><Clipboard size={18} /> Copiar convocatoria</button>
@@ -193,7 +198,7 @@ export function ConfirmedStep({ draft, result, onStartNew }: ConfirmedStepProps)
       <button type="button" className={styles.newCallUp} onClick={onStartNew}><RotateCcw size={16} /> Iniciar otra convocatoria</button>
 
       <AnimatePresence>
-        {bankPickerOpen && (
+        {SHOW_BIZUM_PAYMENT && bankPickerOpen && (
           <motion.div
             className={styles.bankOverlay}
             initial={reducedMotion ? false : { opacity: 0 }}
